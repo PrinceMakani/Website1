@@ -23,7 +23,7 @@
         <a href="contact.html">Contact</a>
         <a href="login.html">Login</a>
         <a href="signup.html">Signup</a>
-        <a href="payment.html">payment</a>
+        <a href="payment.html">Payment</a>
       </nav>
     </aside>
 
@@ -53,5 +53,25 @@
   </div>
 
   <footer>© 2025 SpeedoStar WiFi</footer>
+
+  <script>
+    // Initialize cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Add item to cart
+    function addToCart(item, price, quantity = 1) {
+      // Check if item already exists
+      const existingItem = cart.find(c => c.item === item);
+      if (existingItem) {
+        existingItem.quantity += quantity;
+      } else {
+        cart.push({ item, price, quantity });
+      }
+
+      // Save cart to localStorage
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${item} added to cart!`);
+    }
+  </script>
 </body>
 </html>

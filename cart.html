@@ -26,7 +26,7 @@
         <a href="contact.html">Contact</a>
         <a href="login.html">Login</a>
         <a href="signup.html">Signup</a>
-        <a href="payment.html">payment</a>
+        <a href="payment.html">Payment</a>
       </nav>
     </aside>
 
@@ -49,11 +49,84 @@
       <h3 id="total">Total: ₹0</h3>
       <div class="cart-buttons">
         <button onclick="clearCart()">Clear Cart</button>
-        <a href="payment.html"><button>Proceed to Payment</button></a>
+        <button onclick="checkout()">Proceed to Payment</button>
       </div>
     </main>
   </div>
 
   <footer>© 2025 SpeedoStar WiFi</footer>
+
+  <script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Render cart table
+    function renderCart() {
+      const tbody = document.querySelector("#cartTable tbody");
+      tbody.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity; // use quantity (not qty)
+        total += itemTotal;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.item}</td>
+          <td>₹${item.price}</td>
+          <td>
+            <button onclick="changeQuantity('${item.item}', -1)">-</button>
+            ${item.quantity}
+            <button onclick="changeQuantity('${item.item}', 1)">+</button>
+          </td>
+          <td>₹${itemTotal}</td>
+          <td><button onclick="removeItem(${index})">Remove</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById("total").textContent = `Total: ₹${total}`;
+    }
+
+    // Remove item by index
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Clear cart
+    function clearCart() {
+      if(confirm("Are you sure you want to clear the cart?")){
+        cart = [];
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+    }
+
+    // Change quantity function (works with + and - buttons)
+    function changeQuantity(itemName, delta) {
+      const product = cart.find(c => c.item === itemName);
+      if(!product) return;
+      product.quantity += delta;
+      if(product.quantity <= 0){
+        cart = cart.filter(c => c.item !== itemName);
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    // Proceed to payment
+    function checkout() {
+      if(cart.length === 0){
+        alert("Your cart is empty!");
+        return;
+      }
+      window.location.href = "payment.html";
+    }
+
+    // Initial render
+    renderCart();
+  </script>
 </body>
 </html>

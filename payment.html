@@ -71,18 +71,43 @@
   </div>
 
   <footer>© 2025 SpeedoStar WiFi</footer>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const paymentItems = document.getElementById("paymentItems");
+  const paymentTotal = document.getElementById("paymentTotal");
   const confirmBtn = document.getElementById("confirmPaymentBtn");
+
+  let totalAmount = 0;
+
+  // ✅ Safely handle different key names
+  cart.forEach(item => {
+    const name = item.name || item.item || "Unknown Item";
+    const price = Number(item.price) || 0;
+    const qty = Number(item.qty || item.quantity) || 0;
+
+    const itemTotal = price * qty;
+    totalAmount += itemTotal;
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${name}</td>
+      <td>${qty}</td>
+      <td>₹${itemTotal}</td>
+    `;
+    paymentItems.appendChild(row);
+  });
+
+  paymentTotal.textContent = `Total Amount: ₹${totalAmount}`;
 
   confirmBtn.addEventListener("click", async () => {
     const paymentData = {
-      items: [
-        { name: "SpeedoStar WiFi Plan", qty: 1, price: 499 } // Example item
-      ],
-      totalAmount: 499,
+      items: cart,
+      totalAmount,
       paymentMethod: "Cash on Delivery"
     };
+
+    console.log("📤 Sending payment:", paymentData);
 
     try {
       const res = await fetch("http://localhost:5000/api/payment", {
@@ -92,14 +117,24 @@
       });
 
       const data = await res.json();
-      alert(data.message);
+      console.log("📥 Response:", data);
+
+      if (res.ok) {
+        alert("✅ Payment successful!");
+        localStorage.removeItem("cart");
+      } else {
+        alert("❌ " + (data.error || "Failed to save payment."));
+      }
     } catch (err) {
-      console.error("Error:", err);
-      alert("Payment failed. Please try again!");
+      console.error("❌ Fetch error:", err);
+      alert("Server error. Check console for details.");
     }
   });
 });
+</script>
 
-  </script>
+
+
+
 </body>
 </html>

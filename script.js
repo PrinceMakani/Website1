@@ -6,10 +6,17 @@ function signup(event) {
   const name = document.getElementById("name").value.trim();
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value.trim();
-  if (!name || !email || !password) { alert("Please fill in all fields."); return; }
+
+  if (!name || !email || !password) {
+    alert("Please fill in all fields.");
+    return;
+  }
 
   let users = JSON.parse(localStorage.getItem("users")) || [];
-  if(users.find(u => u.email === email)){ alert("Email already registered!"); return; }
+  if (users.find(u => u.email === email)) {
+    alert("Email already registered!");
+    return;
+  }
 
   const user = { name, email, password, plan: "", purchases: [] };
   users.push(user);
@@ -28,14 +35,18 @@ function login(event) {
   event.preventDefault();
   const email = document.getElementById("lemail").value.trim();
   const password = document.getElementById("lpassword").value.trim();
+
   let users = JSON.parse(localStorage.getItem("users")) || [];
   let user = users.find(u => u.email === email && u.password === password);
-  if(user){
+
+  if (user) {
     localStorage.setItem("currentUser", JSON.stringify(user));
     alert(`Welcome back, ${user.name}!`);
     loginForm.reset();
     window.location.href = "dashboard.html";
-  } else { alert("Invalid email or password."); }
+  } else {
+    alert("Invalid email or password.");
+  }
 }
 
 if (loginForm) loginForm.addEventListener("submit", login);
@@ -46,15 +57,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!dashboardContent) return;
 
   const user = JSON.parse(localStorage.getItem("currentUser"));
-  if (!user) { alert("Please login first!"); window.location.href = "login.html"; return; }
+  if (!user) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+    return;
+  }
 
-  const userName = document.getElementById("userName");
-  const userEmail = document.getElementById("userEmail");
-  const userPlan = document.getElementById("userPlan");
+  document.getElementById("userName").textContent = user.name;
+  document.getElementById("userEmail").textContent = user.email;
+  document.getElementById("userPlan").textContent = user.plan || "No plan selected";
 
-  if (userName) userName.textContent = user.name;
-  if (userEmail) userEmail.textContent = user.email;
-  if (userPlan) userPlan.textContent = user.plan || "No plan selected";
+  renderCart(); // Initialize cart on dashboard
 });
 
 // Logout
@@ -69,21 +82,36 @@ let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 function addToCart(item, price) {
   const user = JSON.parse(localStorage.getItem("currentUser"));
-  if (!user) { alert("Please login to add items to cart."); window.location.href = "login.html"; return; }
+  if (!user) {
+    alert("Please login to add items to cart.");
+    window.location.href = "login.html";
+    return;
+  }
+
+  // Ensure price is a number
+  price = Number(price);
 
   let existing = cart.find(c => c.item === item);
-  if (existing) { existing.quantity += 1; } 
-  else { cart.push({ item, price, quantity: 1 }); }
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ item, price, quantity: 1 });
+  }
+
   localStorage.setItem("cart", JSON.stringify(cart));
-  alert(item + " added to cart!");
+  alert(`${item} added to cart!`);
   renderCart();
 }
 
 function changeQuantity(item, delta) {
   let product = cart.find(c => c.item === item);
   if (!product) return;
+
   product.quantity += delta;
-  if (product.quantity <= 0) { cart = cart.filter(c => c.item !== item); }
+  if (product.quantity <= 0) {
+    cart = cart.filter(c => c.item !== item);
+  }
+
   localStorage.setItem("cart", JSON.stringify(cart));
   renderCart();
 }
@@ -97,12 +125,16 @@ function clearCart() {
 }
 
 function renderCart() {
-  if (!document.getElementById("cartTable")) return;
-  let tbody = document.querySelector("#cartTable tbody");
+  const cartTable = document.getElementById("cartTable");
+  if (!cartTable) return;
+
+  let tbody = cartTable.querySelector("tbody");
   tbody.innerHTML = "";
+
   let total = 0;
+
   cart.forEach(c => {
-    let row = document.createElement("tr");
+    const row = document.createElement("tr");
     row.innerHTML = `
       <td>${c.item}</td>
       <td>₹${c.price}</td>
@@ -117,13 +149,17 @@ function renderCart() {
     tbody.appendChild(row);
     total += c.price * c.quantity;
   });
-  let totalEl = document.getElementById("total");
-  if(totalEl) totalEl.innerText = "Total: ₹" + total;
+
+  const totalEl = document.getElementById("total");
+  if (totalEl) totalEl.textContent = "Total: ₹" + total;
 }
 
 // ====================== CHECKOUT ======================
 function checkout() {
-  if (cart.length === 0) { alert("Your cart is empty!"); return; }
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
   window.location.href = "payment.html";
 }
 
@@ -132,12 +168,13 @@ function renderPaymentPage() {
   const cart = JSON.parse(localStorage.getItem("cart")) || [];
   const tbody = document.getElementById("paymentItems");
   const totalEl = document.getElementById("paymentTotal");
+
   if (!tbody || !totalEl) return;
 
   tbody.innerHTML = "";
   let total = 0;
 
-  if(cart.length === 0){
+  if (cart.length === 0) {
     tbody.innerHTML = "<tr><td colspan='3'>Your cart is empty.</td></tr>";
   } else {
     cart.forEach(item => {
@@ -156,14 +193,14 @@ function renderPaymentPage() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if(document.getElementById("paymentItems")){
+  if (document.getElementById("paymentItems")) {
     renderPaymentPage();
 
     const confirmBtn = document.getElementById("confirmPaymentBtn");
-    if(confirmBtn){
+    if (confirmBtn) {
       confirmBtn.addEventListener("click", () => {
-        let user = JSON.parse(localStorage.getItem("currentUser"));
-        if(user){
+        const user = JSON.parse(localStorage.getItem("currentUser"));
+        if (user) {
           user.purchases = user.purchases.concat(cart);
           localStorage.setItem("currentUser", JSON.stringify(user));
 
@@ -184,4 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Initialize cart on page load
-window.onload = function () { renderCart(); };
+window.onload = function () {
+  renderCart();
+};
