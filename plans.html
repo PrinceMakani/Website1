@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plans - SpeedoStar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top-header">
+    <img src="5.png" alt="SpeedoStar Logo" class="logo">
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="plans.html" class="active">Plans</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+        <a href="payment.html">payment</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <h2>Our Plans</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <h3>Basic Plan</h3>
+          <p>50 Mbps speed</p>
+          <p>₹499/month</p>
+          <button onclick="addToCart('Basic Plan', 499)">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <h3>Standard Plan</h3>
+          <p>100 Mbps speed</p>
+          <p>₹799/month</p>
+          <button onclick="addToCart('Standard Plan', 799)">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <h3>Premium Plan</h3>
+          <p>200 Mbps speed</p>
+          <p>₹1199/month</p>
+          <button onclick="addToCart('Premium Plan', 1199)">Add to Cart</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2025 SpeedoStar WiFi</footer>
+</body>
+</html>

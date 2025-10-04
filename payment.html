@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - SpeedoStar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Logo Header -->
+  <header class="top-header">
+    <img src="5.png" alt="SpeedoStar Logo" class="logo">
+  </header>
+
+  <!-- Container -->
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="plans.html">Plans</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Signup</a>
+        <a href="payment.html">payment</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h2>Choose Payment Method</h2>
+      <h3 id="paymentTotal">Total Amount: ₹0</h3>
+
+      <!-- Order Summary -->
+      <div id="paymentSummary">
+        <h3>Your Order:</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+          <tbody id="paymentItems"></tbody>
+        </table>
+      </div>
+
+      <!-- Payment Options -->
+      <div class="payment-options">
+        <div class="payment-card">
+          <h3>💵 Cash on Delivery</h3>
+          <p>Pay when your order is delivered.</p>
+        </div>
+
+        <div class="payment-card">
+          <h3>📱 Pay with QR Code</h3>
+          <p>Scan the QR to complete your payment:</p>
+          <img src="10.jpg" alt="QR Code" class="qr">
+        </div>
+      </div>
+
+      <div class="payment-confirm">
+        <button id="confirmPaymentBtn">✅ Confirm Order</button>
+      </div>
+    </main>
+  </div>
+
+  <footer>© 2025 SpeedoStar WiFi</footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const confirmBtn = document.getElementById("confirmPaymentBtn");
+
+  confirmBtn.addEventListener("click", async () => {
+    const paymentData = {
+      items: [
+        { name: "SpeedoStar WiFi Plan", qty: 1, price: 499 } // Example item
+      ],
+      totalAmount: 499,
+      paymentMethod: "Cash on Delivery"
+    };
+
+    try {
+      const res = await fetch("http://localhost:5000/api/payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(paymentData)
+      });
+
+      const data = await res.json();
+      alert(data.message);
+    } catch (err) {
+      console.error("Error:", err);
+      alert("Payment failed. Please try again!");
+    }
+  });
+});
+
+  </script>
+</body>
+</html>

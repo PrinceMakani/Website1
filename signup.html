@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup - SpeedoStar</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="top-header">
+    <img src="5.png" alt="SpeedoStar Logo" class="logo">
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="plans.html">Plans</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html" class="active">Signup</a>
+        <a href="payment.html">payment</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <h2>Signup</h2>
+      <form id="signupForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <select id="plan">
+          <option value="">Select a Plan (Optional)</option>
+          <option value="Basic Plan">Basic Plan</option>
+          <option value="Standard Plan">Standard Plan</option>
+          <option value="Premium Plan">Premium Plan</option>
+        </select>
+        <button type="submit">Signup</button>
+      </form>
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+    </main>
+  </div>
+
+  <footer>© 2025 SpeedoStar WiFi</footer>
+</body>
+</html>
