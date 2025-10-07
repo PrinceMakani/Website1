@@ -10,7 +10,7 @@ app.use(bodyParser.json());
 app.use(cors());
 
 // MongoDB connection
-const mongoURI = 'mongodb+srv://makaniprince00_db_user:xuCqrCfDlPXYlPOs@cluster0.xa2pu4e.mongodb.net/SpeedoStarDB?retryWrites=true&w=majority';
+const mongoURI = 'mongodb+srv://makaniprince00_db_user:EjYUJ8Fi6OEVTfIM@cluster0.ddqko3b.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
 mongoose.connect(mongoURI)
   .then(() => console.log('✅ MongoDB connected'))
   .catch(err => console.log('❌ MongoDB connection error:', err));
